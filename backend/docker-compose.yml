@@ -1,0 +1,17 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: v1drop-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: v1drop
+      POSTGRES_PASSWORD: v1drop
+      POSTGRES_DB: v1drop
+    ports:
+      - '5432:5432'
+    volumes:
+      - v1drop_pg_data:/var/lib/postgresql/data
+
+volumes:
+  v1drop_pg_data:

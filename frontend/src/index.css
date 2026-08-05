@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-image: radial-gradient(circle at 15% 0%, rgba(115, 87, 255, 0.10), transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(255, 138, 61, 0.08), transparent 40%);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #262E3D;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3A4457;
+}
+
+:focus-visible {
+  outline: 2px solid #FF8A3D;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* range input styling for player scrub bar */
+input[type='range'].scrub {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: #262E3D;
+}
+input[type='range'].scrub::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #FF8A3D;
+  cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(255, 138, 61, 0.15);
+}
+input[type='range'].scrub::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  background: #FF8A3D;
+  cursor: pointer;
+}
